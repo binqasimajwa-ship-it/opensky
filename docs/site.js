@@ -178,7 +178,7 @@ function drawWave(canvas, level, time) {
   c.clearRect(0, 0, width, height);
   const base = height - 1.5;
   for (const [color, alpha, pace, stretch] of [
-    ["#66d7ff", 0.35, 1.7, 1.12],
+    ["#67e8f9", 0.35, 1.7, 1.12],
     ["#ffffff", 0.95, 1, 0.85],
   ]) {
     c.beginPath();

@@ -206,7 +206,7 @@ const shortcuts = new LocalCommands();
 const compositor = Boolean(driver.hypr || driver.gnome);
 if (compositor) app.commandLine.appendSwitch("ozone-platform", "x11");
 // Electron selects Wayland or X11 before running this file. Let the GNOME
-// relaunch pass the original environment to Opensky itself, once.
+// relaunch pass the original environment to OpenDive itself, once.
 const relaunch =
   driver.gnome &&
   !process.argv.includes("--stop") &&
@@ -470,7 +470,7 @@ const guard = new Guard({
       });
       // Only a click in the question moves the keyboard. After a timeout the
       // person may be typing in the bar.
-      // Clicking its text brings Opensky forward too, whatever answers it.
+      // Clicking its text brings OpenDive forward too, whatever answers it.
       const forward = () => !bar.isFocused() && frontApp()?.pid === process.pid;
       if (front && (touched || forward())) {
         await front.restore(proposal.signal);
@@ -610,7 +610,7 @@ function tellNews() {
   if (quietOpen) return void (quietOpen = false);
   if (config.asksLess === false)
     return ui("offer", {
-      title: tr("Opensky asks less now"),
+      title: tr("OpenDive asks less now"),
       text: tr(
         "It checks with you only when it matters, like before paying or deleting. You can go back to approving every step.",
       ),
@@ -622,13 +622,13 @@ function tellNews() {
     return ui("offer", {
       ...(updates.installs()
         ? {
-            title: tr("Opensky keeps itself up to date"),
+            title: tr("OpenDive keeps itself up to date"),
             text: tr(
               "Once a day, it gets new versions from GitHub and installs them when you quit. GitHub sees your internet address, but nothing you say or do.",
             ),
           }
         : {
-            title: tr("Opensky checks for updates"),
+            title: tr("OpenDive checks for updates"),
             text: tr(
               "Once a day, it asks GitHub if there’s a new version. GitHub sees your internet address, but nothing you say or do.",
             ),
@@ -643,12 +643,12 @@ function tellNews() {
   ui("offer", {
     ...(updates.ready
       ? {
-          title: tr("Opensky {version} is ready", { version }),
+          title: tr("OpenDive {version} is ready", { version }),
           text: tr("It restarts in a few seconds and keeps your settings."),
           right: { label: tr("Restart"), act: "update:restart" },
         }
       : {
-          title: tr("Opensky {version} is available", { version }),
+          title: tr("OpenDive {version} is available", { version }),
           text: tr("This copy can’t update itself. Download the new one."),
           right: { label: tr("View release"), act: "update:page" },
         }),
@@ -787,7 +787,7 @@ function refreshSettings() {
   ui("prefs", data);
   setup?.send("prefs", data);
 }
-// Handlers answer only Opensky's own bar and setup window, never a frame
+// Handlers answer only OpenDive's own bar and setup window, never a frame
 // inside them.
 const fromBar = (event) =>
   bar &&
@@ -820,11 +820,11 @@ handle("startAtLogin", (enabled) => {
 handle("openLink", (address) => {
   const url = URL.parse(address);
   if (url?.protocol !== "https:" || url.username || url.password)
-    throw Error("Opensky only opens secure web addresses.");
+    throw Error("OpenDive only opens secure web addresses.");
   return shell.openExternal(url.href);
 });
 handle("openSetup", (step) => setup.open(step));
-// Setup reports where it is. Once somebody reaches the practice, Opensky is
+// Setup reports where it is. Once somebody reaches the practice, OpenDive is
 // ready to use, so closing the window there doesn't start it over next time.
 const onboard = (next) => ({
   ...next,
@@ -881,7 +881,7 @@ handle("connector", async () => {
         {
           space: "There isn’t enough free space for the ChatGPT connector.",
           changed:
-            "The ChatGPT connector didn’t arrive intact, so Opensky threw it away. Try again.",
+            "The ChatGPT connector didn’t arrive intact, so OpenDive threw it away. Try again.",
         }[error.kind] ||
           "The ChatGPT connector couldn’t be downloaded. Check your internet connection.",
       );
@@ -979,7 +979,7 @@ handle("connect", async (choice) => {
   // A new AI never inherits permission to be sent sound as soon as the
   // bar opens. A “no” to listening stays a no.
   if (!same && next.autoListen) delete next.autoListen;
-  // Speech stays here whenever Opensky brings its own speech server.
+  // Speech stays here whenever OpenDive brings its own speech server.
   next.routerAudio =
     connection === "openrouter" &&
     !whisper &&
@@ -993,7 +993,7 @@ handle("connect", async (choice) => {
   // “Never ask” was a choice for the AI they had. Say that it ended.
   if (next.reviewMode !== before)
     end("notice", {
-      title: tr("Opensky asks again"),
+      title: tr("OpenDive asks again"),
       text: tr(
         "You switched AI, so it checks with you before anything that matters.",
       ),
@@ -1226,7 +1226,7 @@ function choose(id) {
   if (id === "access") return setup.open("access");
   if (id === "mic") return openMicrophone();
   if (id === "show") return open();
-  // Settings has boxes to type in, such as for a key. While Opensky listens,
+  // Settings has boxes to type in, such as for a key. While OpenDive listens,
   // the bar would give the keyboard back to another app at the first sound.
   if (id === "settings" && voice) stop();
   show({ listen: false });
@@ -1302,7 +1302,7 @@ async function testSharing(inspect) {
     }
   }
 }
-// While Opensky waits for the first words, the bar keeps the keyboard, so
+// While OpenDive waits for the first words, the bar keeps the keyboard, so
 // people can type instead. It hands it back as soon as they speak.
 let holding = false;
 // When a window gets the keyboard back, the ring around its text box fades in
@@ -1466,7 +1466,7 @@ function stop(message = "") {
   voice = busy = holding = false;
   visibility?.cancelFocus?.();
   visibility?.restore(false);
-  presence?.setToolTip("Opensky");
+  presence?.setToolTip("OpenDive");
   globalShortcut.unregister("Escape");
   ui("reset");
   if (blocked) {
@@ -1476,8 +1476,8 @@ function stop(message = "") {
 }
 function listeningTip() {
   return liveModels[provider()] || provider() === "minicpm"
-    ? tr("Opensky · Sharing screen and microphone")
-    : tr("Opensky · Listening");
+    ? tr("OpenDive · Sharing screen and microphone")
+    : tr("OpenDive · Listening");
 }
 function finish(message, kind = "done") {
   if (guard.unverified || guard.unverifiedClick) {
@@ -1516,7 +1516,7 @@ function finish(message, kind = "done") {
   guard.reset(numbers.active, { keepWarm: true });
   restPointer();
   visibility?.restore();
-  presence?.setToolTip(voice ? listeningTip() : "Opensky");
+  presence?.setToolTip(voice ? listeningTip() : "OpenDive");
   disarm();
   voiceHandoff = undefined;
   busy = false;
@@ -1536,7 +1536,7 @@ function finish(message, kind = "done") {
 // Only monitor physical input while a model is deciding what to do.
 const cursor = () =>
   compositor ? driver.cursor() : screen.getCursorScreenPoint();
-// On a Mac and on Windows, Opensky has its own pointer, so people can keep
+// On a Mac and on Windows, OpenDive has its own pointer, so people can keep
 // using their mouse. On Linux it still drives the only one there is, and
 // moving that takes over.
 const ownPointer = !linux;
@@ -1635,7 +1635,7 @@ async function capture() {
   if (img.isEmpty()) throw Error("No screen image from the desktop.");
   return img;
 }
-// Every picture of the screen, without Opensky's own pointer in it.
+// Every picture of the screen, without OpenDive's own pointer in it.
 const media = (kind, arg) =>
   unseen && kind !== "record"
     ? unseen.read(() => takeMedia(kind, arg))
@@ -1708,7 +1708,7 @@ function mark(s, center) {
   clearTimeout(pointerTimer);
   if (s.action !== "numbers") clearMarks = setTimeout(clearOverlay, 7000);
 }
-// Opensky's own pointer glides to where it's about to act. It's kept out of
+// OpenDive's own pointer glides to where it's about to act. It's kept out of
 // screenshots, or the check that nothing changed there would see it.
 let pointing = false,
   pointerTimer,
@@ -2131,7 +2131,7 @@ async function execute(steps, localOnly, resolveStep, checkCapture) {
     if (background && !before.pressed) throw Error(needsFocus);
     let arrived = false;
     // What the person does from here on isn't part of this step. `own` is what
-    // Opensky is about to add to the counts. A Mac counts its shortcuts too.
+    // OpenDive is about to add to the counts. A Mac counts its shortcuts too.
     let hand;
     const starts = (own = {}) => {
       hand = {
@@ -2216,7 +2216,7 @@ async function execute(steps, localOnly, resolveStep, checkCapture) {
       if (token !== epoch) return;
       const file = path.join(
         app.getPath("videos"),
-        "Opensky-" + Date.now() + ".webm",
+        "OpenDive-" + Date.now() + ".webm",
       );
       await fs.promises.writeFile(file, Buffer.from(data));
       result = localOnly
@@ -2453,7 +2453,7 @@ function connect() {
   // bar stays, with Stop in reach.
   function prepare() {
     if (!reviewing() && visibility.park()) {
-      presence?.setToolTip(voice ? listeningTip() : tr("Opensky · Working"));
+      presence?.setToolTip(voice ? listeningTip() : tr("OpenDive · Working"));
       settled = delay(55);
     }
   }
@@ -2696,7 +2696,7 @@ async function startListening(requested, automatic) {
   }
   if (!hearsDirectly() && !whisperLanguage(config.language))
     throw Error(
-      "Opensky can’t turn this language into text on this computer yet. Type instead, or choose another language.",
+      "OpenDive can’t turn this language into text on this computer yet. Type instead, or choose another language.",
     );
   if (mac)
     await requestMicrophone(systemPreferences, null).catch((error) => {
@@ -2832,7 +2832,7 @@ async function waylandCommand(event, input) {
       else mark(step);
     } else {
       if (previous?.error) throw previous.error;
-      if (!previous) throw Error("Focus a window before opening Opensky.");
+      if (!previous) throw Error("Focus a window before opening OpenDive.");
       await wayland.send(step, previous, guard.signal, () => {
         if (!bar.isFocused() || !previous)
           throw Error("Paused · The target changed. Ask again.");
@@ -2989,7 +2989,7 @@ async function saveLesson(input, current) {
           )
         : error.code
           ? tr(
-              "Couldn’t save the workflow. Check that Opensky can write to its data folder.",
+              "Couldn’t save the workflow. Check that OpenDive can write to its data folder.",
             )
           : tr(
               "Check the name and steps. Use {{text}} for typing. Escape discards the draft.",

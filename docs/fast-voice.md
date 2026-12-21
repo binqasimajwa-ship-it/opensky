@@ -1,6 +1,6 @@
 # How I got a page to scroll in 266 ms
 
-When I say “scroll down”, my computer already knows which window has focus. Sending a picture of it to a model adds a round trip. I let Whisper start transcribing the command during the pause at the end of my sentence. By the time Opensky decides I’ve stopped speaking, the words are usually ready.
+When I say “scroll down”, my computer already knows which window has focus. Sending a picture of it to a model adds a round trip. I let Whisper start transcribing the command during the pause at the end of my sentence. By the time OpenDive decides I’ve stopped speaking, the words are usually ready.
 
 **266 ms** was the median time from the last voiced audio block to the first changed pixels in my test window. I had ChatGPT connected and GPT-6.1 Terra selected. **Whisper alone took 267 ms.** Neither set of scrolls called a vision model. I wouldn't buy an API key to speed up a scroll.
 
@@ -8,7 +8,7 @@ When I say “scroll down”, my computer already knows which window has focus. 
 
 ## Choose a setup
 
-[Opensky 0.9.9](../README.md#download) turns speech into text on your Mac or Windows PC, with nothing to install. If you have an older version, choose **Check for updates** in the menu bar or tray.
+[OpenDive 0.9.9](../README.md#download) turns speech into text on your Mac or Windows PC, with nothing to install. If you have an older version, choose **Check for updates** in the menu bar or tray.
 
 <p align="center">
   <img src="screenshots/setup-ai.png" width="60%" alt="Choose your AI: ChatGPT, this computer, an API key or your own server">
@@ -18,7 +18,7 @@ When I say “scroll down”, my computer already knows which window has focus. 
 
 In setup, choose **Use an API key** and paste a [Google AI Studio key](https://aistudio.google.com/apikey). It starts with **Gemini 4 Live**. Already have OpenRouter credits? Paste that key, then turn on **Live conversation** for **Gemini 3.8 Live**. Both stream microphone audio and sample the selected screen while listening, even during silence. Close private windows on that screen before you start. Press **Stop** to end sharing. [What leaves your computer](../SECURITY.md) · [API costs](costs.md)
 
-On Mac and Windows, Opensky starts on the main display. If you have more than one, choose another under **Settings → More → Screen to share until you quit**. Changing the display ends the current session.
+On Mac and Windows, OpenDive starts on the main display. If you have more than one, choose another under **Settings → More → Screen to share until you quit**. Changing the display ends the current session.
 
 In my [changing-screen test](latency.md), Gemini 4 Live took a median **1.31 seconds** after the voice clip ended to request a label for the new background color. That clock stops before the label appears.
 
@@ -52,21 +52,21 @@ npm run setup:opensky -- whisper
 npm run opensky -- whisper
 ```
 
-Setup builds whisper.cpp and downloads the multilingual `base` weights (148 MB). The default address is `127.0.0.1:8178`. If your server uses another port, set `OPENSKY_WHISPER_PORT` for Opensky too. [More local setup help](local.md#add-voice-with-whisper)
+Setup builds whisper.cpp and downloads the multilingual `base` weights (148 MB). The default address is `127.0.0.1:8178`. If your server uses another port, set `OPENSKY_WHISPER_PORT` for OpenDive too. [More local setup help](local.md#add-voice-with-whisper)
 
 ## What happens during the pause?
 
-![Two routes through Opensky. Local speech recognition starts during the pause and either runs a built-in action or asks a model. Gemini Live streams audio and samples the screen while acting.](voice-paths.svg)
+![Two routes through OpenDive. Local speech recognition starts during the pause and either runs a built-in action or asks a model. Gemini Live streams audio and samples the screen while acting.](voice-paths.svg)
 
 The [speech detector](../app/speech.js) works in 20 ms blocks. On the local speech path it needs 13 quiet blocks, 260 ms, to end a command. Six blocks in, it can start Whisper. That gives transcription **140 ms** to run while the detector waits for the rest of the pause.
 
-**What you’ve said so far decides how long it waits.** If the words are a whole command that runs on this computer, such as “scroll down”, “open Chrome” or “new tab”, it goes straight to the desktop controller after those 260 ms. Anything else could be half a sentence, so Opensky waits for **1.2 seconds** of quiet before it takes the model route. Go on within that time and it stays one request. That includes “click”, typing and keys such as Return, because “click” is often followed by what to click. The bar keeps listening during the pause, with **Stop** in reach, and nothing goes to an AI until it’s over.
+**What you’ve said so far decides how long it waits.** If the words are a whole command that runs on this computer, such as “scroll down”, “open Chrome” or “new tab”, it goes straight to the desktop controller after those 260 ms. Anything else could be half a sentence, so OpenDive waits for **1.2 seconds** of quiet before it takes the model route. Go on within that time and it stays one request. That includes “click”, typing and keys such as Return, because “click” is often followed by what to click. The bar keeps listening during the pause, with **Stop** in reach, and nothing goes to an AI until it’s over.
 
-If you keep talking, Opensky discards the early transcript. It starts one ahead of the 260 ms at most twice per utterance, only on clips up to three seconds long. Otherwise it starts when they’re over. A short noise doesn’t restart the wait. Stop cancels pending work. Whisper can still mishear a command, so stay at the keyboard.
+If you keep talking, OpenDive discards the early transcript. It starts one ahead of the 260 ms at most twice per utterance, only on clips up to three seconds long. Otherwise it starts when they’re over. A short noise doesn’t restart the wait. Stop cancels pending work. Whisper can still mishear a command, so stay at the keyboard.
 
-If the AI gets a voice clip directly, Opensky has no words to look at. It waits for 1.2 seconds of quiet, or 0.9 seconds with ChatGPT’s **Fast** mode.
+If the AI gets a voice clip directly, OpenDive has no words to look at. It waits for 1.2 seconds of quiet, or 0.9 seconds with ChatGPT’s **Fast** mode.
 
-[OpenAI’s Skydive](https://openai.com/index/meet-skydive/) streams voice and screen video while it acts. In Opensky, [Gemini Live](../app/gemini.js) comes closest. The microphone stays live, background samples go out about once a second when the screen changes, and tool feedback can include a fresh image. The [ChatGPT route](../app/codex.js) uses a screenshot when the model needs one. A change between samples can cost time. The local scrolling shortcut avoids that wait entirely.
+[OpenAI’s Skydive](https://openai.com/index/meet-skydive/) streams voice and screen video while it acts. In OpenDive, [Gemini Live](../app/gemini.js) comes closest. The microphone stays live, background samples go out about once a second when the screen changes, and tool feedback can include a fresh image. The [ChatGPT route](../app/codex.js) uses a screenshot when the model needs one. A change between samples can cost time. The local scrolling shortcut avoids that wait entirely.
 
 ## How I measured it
 
@@ -87,9 +87,9 @@ Both medians fall in my **200–300 ms** target range for a familiar voice short
 
 ## Run the test
 
-To inspect the published data without a microphone, model, key or network connection, run `npm run results` from the Opensky checkout.
+To inspect the published data without a microphone, model, key or network connection, run `npm run results` from the OpenDive checkout.
 
-For a fresh run, [start Whisper](#start-whisper), then in a second terminal use the [Opensky source checkout](../README.md#build-from-source).
+For a fresh run, [start Whisper](#start-whisper), then in a second terminal use the [OpenDive source checkout](../README.md#build-from-source).
 
 ```sh
 npm ci

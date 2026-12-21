@@ -89,7 +89,7 @@ test("cancelling a computer check stops the remaining probes", async () => {
 });
 test("only complete computer commands select a window or open Access", () => {
   assert.equal(
-    desktopCommand("Hey Open Sky, please use this window!"),
+    desktopCommand("Hey Open Dive, please use this window!"),
     "window",
   );
   assert.equal(desktopCommand("check my computer"), "check");

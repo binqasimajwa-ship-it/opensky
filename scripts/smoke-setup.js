@@ -33,7 +33,7 @@ module.exports = async function checkSetup({
   );
   await title("Your computer, by voice");
   assert(await run("document.body.scrollWidth <= innerWidth"));
-  // Opening Opensky again leads back here, not to a bar that can't do much.
+  // Opening OpenDive again leads back here, not to a bar that can't do much.
   app.emit("second-instance", {}, ["opensky"], "", { waylandOnly: false });
   assert(win.isVisible() && !bar.isVisible());
 
@@ -58,7 +58,7 @@ module.exports = async function checkSetup({
     await title("Voice needs one more step");
     await next();
   } else {
-    await title("Let Opensky hear you");
+    await title("Let OpenDive hear you");
     if (mac) {
       access.refuse = true;
       await next();
@@ -237,7 +237,7 @@ module.exports = async function checkSetup({
     "the practice to notice a finished request",
   );
   await run('go("ready")');
-  await title("Opensky is ready");
+  await title("OpenDive is ready");
   await until(() => !find("coach"), "the practice panel to close");
   await until(
     () => ask('!input.hasAttribute("aria-description")'),

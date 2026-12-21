@@ -1,5 +1,5 @@
 // Small drawings for “Things you can say” in setup. These are fixed pictures
-// that ship with Opensky. Nothing from the screen or an AI ends up here.
+// that ship with OpenDive. Nothing from the screen or an AI ends up here.
 const box = (x, y, w, h, f = "#fff") =>
     `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${f}"/>`,
   paper = (f) => `<rect width="118" height="72" fill="${f}"/>`;
@@ -24,7 +24,7 @@ const examples = [
       box(22, 22, 40, 4, "#b9c9de") +
       box(22, 33, 52, 4, "#d5dfec") +
       box(22, 44, 34, 4, "#d5dfec") +
-      '<rect x="80" y="28" width="16" height="10" rx="5" fill="#9fb2cd"/><rect x="74" y="22" width="28" height="22" rx="9" fill="none" stroke="#268bff" stroke-width="3"/>',
+      '<rect x="80" y="28" width="16" height="10" rx="5" fill="#9fb2cd"/><rect x="74" y="22" width="28" height="22" rx="9" fill="none" stroke="#14b8c8" stroke-width="3"/>',
   ],
   [
     "“Where did I go over budget?”",

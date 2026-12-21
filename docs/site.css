@@ -3,16 +3,16 @@
   --night: #050a1c;
   --text: #fff;
   --text-2: #c3d2ea;
-  --ink: #0a2350;
-  --ink-2: #2b4a76;
-  --surface: linear-gradient(#22365f, #101c3a);
+  --ink: #04202b;
+  --ink-2: #1d4f63;
+  --surface: linear-gradient(#123a4c, #071d2b);
   --line: #ffffff1f;
   --fill: #ffffff1c;
   --fill-hover: #ffffff30;
-  --accent: #1763e6;
-  --sky: #268bff;
-  --ice: #66d7ff;
-  --indigo: #3844df;
+  --accent: #0b7f8e;
+  --sky: #14b8c8;
+  --ice: #67e8f9;
+  --indigo: #0e7490;
   --ok: #4fe0b0;
   --daylight: #ecf7ff;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -42,7 +42,7 @@ body {
 }
 a {
   color: var(--ice);
-  text-decoration-color: #66d7ff66;
+  text-decoration-color: #67e8f966;
   text-underline-offset: 0.2em;
 }
 a:hover {
@@ -194,7 +194,7 @@ footer a.brand:hover {
   background: var(--surface);
   box-shadow:
     inset 0 0 0 1px var(--line),
-    0 24px 60px #020715a6;
+    0 24px 60px #010b12a6;
 }
 .hero .bar {
   align-items: center;
@@ -280,7 +280,7 @@ h1 {
 .button {
   background: #fff;
   border-radius: 999px;
-  box-shadow: 0 10px 34px #7cc4ff59;
+  box-shadow: 0 10px 34px #67e8f959;
   color: var(--ink);
   font-size: 18px;
   font-weight: 620;
@@ -289,7 +289,7 @@ h1 {
   transition: background 200ms;
 }
 .button:hover {
-  background: #d7e7fa;
+  background: #d3f3fa;
 }
 .quiet {
   color: #fff;
@@ -405,7 +405,7 @@ h1 {
   padding: 0 10px 0 8px;
 }
 .resting .words {
-  color: #c9dcf8b8;
+  color: #c2dde8b8;
 }
 .sheet {
   display: grid;
@@ -465,12 +465,12 @@ h1 {
   color: var(--ink);
 }
 .two [data-say="yes"]:hover {
-  background: #d7e7fa;
+  background: #d3f3fa;
 }
 .window {
   background: #fbfdff;
   border-radius: 16px 16px 0 0;
-  box-shadow: 0 24px 70px #02071580;
+  box-shadow: 0 24px 70px #010b1280;
   color: #13233f;
   overflow: hidden;
 }
@@ -535,7 +535,7 @@ thead th,
   border-radius: 10px;
   box-shadow:
     0 0 0 2px #fff,
-    0 0 26px #268bff80;
+    0 0 26px #14b8c880;
   position: absolute;
 }
 .mark span {
@@ -840,14 +840,14 @@ code {
 .downloads a {
   background: #fff;
   border-radius: 20px;
-  box-shadow: 0 10px 34px #0a235024;
+  box-shadow: 0 10px 34px #04202b24;
   color: var(--ink);
   padding: 20px 24px;
   text-decoration: none;
   transition: box-shadow 200ms;
 }
 .downloads a:hover {
-  box-shadow: 0 14px 42px #0a235047;
+  box-shadow: 0 14px 42px #04202b47;
 }
 .downloads b {
   display: block;
@@ -871,7 +871,7 @@ code {
 }
 footer {
   align-items: center;
-  border-top: 1px solid #0a235026;
+  border-top: 1px solid #04202b26;
   display: flex;
   flex-wrap: wrap;
   font-size: 15px;
